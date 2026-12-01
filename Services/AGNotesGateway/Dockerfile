@@ -7,9 +7,7 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Services/AGNotesGateway/AGNotesGateway.csproj", "Services/AGNotesGateway/"]
-RUN dotnet restore "Services/AGNotesGateway/AGNotesGateway.csproj"
-COPY . .
+COPY ["Services/AGNotesGateway/","Services/AGNotesGateway/"]
 WORKDIR "/src/Services/AGNotesGateway"
 RUN dotnet build "./AGNotesGateway.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
