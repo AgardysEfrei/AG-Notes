@@ -22,7 +22,7 @@ env:
   # À adapter à votre dépôt
   GATEWAY_PROJECT: Services/AGNotesGateway
   TESTS_PROJECT: Services/AGNotes.Tests/AGNotes.Tests.csproj
-  DOCKER_CONTEXT: Services/AGNotesGateway/Dockerfile
+  DOCKER_CONTEXT: Services/AGNotesGateway
   DOCKERFILE: Services/AGNotesGateway/Dockerfile
   DOTNET_NOLOGO: "true"
   DOTNET_CLI_TELEMETRY_OPTOUT: "true"
