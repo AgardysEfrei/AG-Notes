@@ -7,17 +7,17 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Services/AG-Notes-Gateway/AG-Notes-Gateway.csproj", "Services/AG-Notes-Gateway/"]
-RUN dotnet restore "Services/AG-Notes-Gateway/AG-Notes-Gateway.csproj"
+COPY ["Services/AGNotesGateway/AGNotesGateway.csproj", "Services/AGNotesGateway/"]
+RUN dotnet restore "Services/AGNotesGateway/AGNotesGateway.csproj"
 COPY . .
-WORKDIR "/src/Services/AG-Notes-Gateway"
-RUN dotnet build "./AG-Notes-Gateway.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/Services/AGNotesGateway"
+RUN dotnet build "./AGNotesGateway.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./AG-Notes-Gateway.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./AGNotesGateway.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "AG-Notes-Gateway.dll"]
+ENTRYPOINT ["dotnet", "AGNotesGateway.dll"]
