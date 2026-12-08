@@ -43,10 +43,6 @@ jobs:
 
       - name: Run tests
         run: dotnet run --project ${{ env.TESTS_PROJECT }} --no-restore --configuration Release -- -trx ./TestResults/test-results.trx
-
-      - name: List TRX files
-        if: always()
-        run: find . -name "*.trx"
       
       - name: Upload test results
         if: always()
@@ -55,6 +51,14 @@ jobs:
           name: test-results
           path: TestResults/*.trx
           retention-days: 7
+
+      - name: Publish test results
+        if: always()
+        uses: dorny/test-reporter@v3
+        with:
+          name: Gateway Tests
+          path: TestResults/*.trx
+          reporter: dotnet-trx
 
   code-analysis:
     name: Code analysis
