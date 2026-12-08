@@ -43,7 +43,7 @@ jobs:
         run: dotnet restore ${{ env.TESTS_PROJECT }}
 
       - name: Run tests
-        run: dotnet test ${{ env.TESTS_PROJECT }} --no-restore --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory ./TestResults
+        run: dotnet test ${{ env.TESTS_PROJECT }} --no-restore --configuration Release --report-trx --report-trx-filename test-results.trx --results-directory ./TestResults
 
       - name: Upload test results
         if: always()
