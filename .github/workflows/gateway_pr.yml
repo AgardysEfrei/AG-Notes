@@ -42,7 +42,7 @@ jobs:
         run: dotnet restore ${{ env.TESTS_PROJECT }}
 
       - name: Run tests
-        run: dotnet test ${{ env.TESTS_PROJECT }} --no-restore --configuration Release -- --report-xunit-trx --report-xunit-trx-filename test-results.trx --results-directory ./TestResults
+        run: dotnet run --project ${{ env.TESTS_PROJECT }} --no-restore --configuration Release -- -trx ./TestResults/test-results.trx
 
       - name: List TRX files
         if: always()
