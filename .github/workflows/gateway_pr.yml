@@ -44,6 +44,10 @@ jobs:
       - name: Run tests
         run: dotnet test ${{ env.TESTS_PROJECT }} --no-restore --configuration Release -- --report-xunit-trx --report-xunit-trx-filename test-results.trx --results-directory ./TestResults
 
+      - name: List TRX files
+        if: always()
+        run: find . -name "*.trx"
+      
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
