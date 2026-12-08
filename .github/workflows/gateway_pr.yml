@@ -22,7 +22,6 @@ env:
   # À adapter à votre dépôt
   GATEWAY_PROJECT: Services/AGNotesGateway
   TESTS_PROJECT: Services/AGNotes.Tests/AGNotes.Tests.csproj
-  # DOCKER_CONTEXT: "."
   DOCKERFILE: Services/AGNotesGateway/Dockerfile
   DOTNET_NOLOGO: "true"
   DOTNET_CLI_TELEMETRY_OPTOUT: "true"
@@ -43,7 +42,7 @@ jobs:
         run: dotnet restore ${{ env.TESTS_PROJECT }}
 
       - name: Run tests
-        run: dotnet test ${{ env.TESTS_PROJECT }} --no-restore --configuration Release --report-trx --report-trx-filename test-results.trx --results-directory ./TestResults
+        run: dotnet test ${{ env.TESTS_PROJECT }} --no-restore --configuration Release -- --report-xunit-trx --report-xunit-trx-filename test-results.trx --results-directory ./TestResults
 
       - name: Upload test results
         if: always()
